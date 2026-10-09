@@ -47,6 +47,7 @@ public class PhotoAPI : MainClass
             height = width,
             padding = padding ?? defaultPadding,
             thickness = thickness ?? defaultThickness,
+            gifSpeed = MainClass.gifSpeed,
             metallic = metallic ?? defaultMetallicness,
             color = color ?? defaultColor,
             alpha = alpha ?? enableAlpha

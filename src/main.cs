@@ -33,6 +33,7 @@ public partial class MainClass : MelonMod
         public float height = 0;
         public float padding = defaultPadding;
         public float thickness = defaultThickness;
+        public float gifSpeed = 1f;
         public float metallic = defaultMetallicness;
         public Color color = defaultColor;
         public bool alpha = false;

@@ -31,7 +31,7 @@ public partial class MainClass : MelonMod
     private static List<GifData> gifs = null;
     private static bool gifsLoading = false;
     private static bool gifsPlaying = false;
-    private static float gifSpeed = 1f;
+    internal static float gifSpeed = 1f;
     private static float spawningFrequency = 0.02f;
     private static float gifDecodingFrequency = 0.01f;
 
@@ -261,6 +261,7 @@ public partial class MainClass : MelonMod
         pictureData.height = Math.Min(obj.Value<float?>("height") ?? 0, maxPictureSize);
         pictureData.padding = obj.Value<float?>("padding") ?? defaultPadding;
         pictureData.thickness = obj.Value<float?>("thickness") ?? defaultThickness;
+        pictureData.gifSpeed = obj.Value<float?>("gifSpeed") ?? gifSpeed;
 
         pictureData.color = defaultColor; // Default color
         if (obj.TryGetValue("color", out JToken colorToken))
@@ -483,6 +484,7 @@ public partial class MainClass : MelonMod
         public GifStream gifStream;
         public FrameData firstFrame;
         public string path;
+        public float gifSpeed;
     }
 
     /**
@@ -498,7 +500,7 @@ public partial class MainClass : MelonMod
         // read all data in the stream until finding an image
         while (firstFrame is null && gifStream.HasMoreData)
         {
-            firstFrame = ReadGifFrame(gifStream);
+            firstFrame = ReadGifFrame(gifStream, pictureData.gifSpeed);
         }
         var renderer = CreatePictureBlock(ref pictureData, parent, firstFrame.texture);
 
@@ -520,7 +522,8 @@ public partial class MainClass : MelonMod
                 renderer = renderer,
                 gifStream = gifStream,
                 firstFrame = firstFrame,
-                path = pictureData.path
+                path = pictureData.path,
+                gifSpeed = pictureData.gifSpeed
             });
             if (!gifsLoading)
             {
@@ -561,7 +564,7 @@ public partial class MainClass : MelonMod
             {
                 yield return wait;
 
-                FrameData frame = ReadGifFrame(gifData.gifStream);
+                FrameData frame = ReadGifFrame(gifData.gifStream, gifData.gifSpeed);
                 if (frame is not null)
                 {
                     frames.Add(frame);
@@ -631,7 +634,7 @@ public partial class MainClass : MelonMod
     * Reads the next frame from the GIF stream, and returns its data. If none are left, returns null.
     * </summary>
     */
-    private static FrameData ReadGifFrame(GifStream gifStream)
+    private static FrameData ReadGifFrame(GifStream gifStream, float playbackSpeed)
     {
         switch (gifStream.CurrentToken)
         {
@@ -644,7 +647,7 @@ public partial class MainClass : MelonMod
 
                 tex.SetPixels32(image.colors);
                 tex.Apply();
-                float delay = image.SafeDelaySeconds / gifSpeed - 0.01f;
+                float delay = image.SafeDelaySeconds / playbackSpeed - 0.01f;
                 if (delay<0.001f)
                 {
                     delay = 0.001f;
