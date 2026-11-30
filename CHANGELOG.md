@@ -1,3 +1,7 @@
+# Version 1.4.0
+- Switched from ModUI to UI Framework
+- Made gif playback speed configurable per-picture
+
 # Version 1.3.2
 - Changed serialization method for compatibility
 - Added options to change grab/release thresholds
