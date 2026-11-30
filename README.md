@@ -56,19 +56,19 @@ The mod also supports animated GIFs now!
 - **Per-picture GIF speed:** to override the global GIF playback speed for an individual GIF, add the optional field **"gifSpeed"** to its JSON configuration. The value is a multiplier: `1` uses the normal speed, values greater than `1` make the GIF faster, and values between `0` and `1` make it slower.
 
 ## Customization options
-Many aspects of the frames can be customized via ModUI or by editing the config.json file in UserData.
+Many aspects of the frames can be customized via UI Framework or by editing the config.json file in UserData.
 
-- **Frame color:** global color can be set in ModUI. To change for any specific picture, add the field **"color"** to the json configuration of the picture.
+- **Frame color:** global color can be set in UI Framework. To change for any specific picture, add the field **"color"** to the json configuration of the picture.
 
-- **Frame padding:** this is the little outline around the image, and can also be globally set in ModUI. To change for any specific picture, add the field **"padding"** to the json configuration of the picture.
+- **Frame padding:** this is the little outline around the image, and can also be globally set in UI Framework. To change for any specific picture, add the field **"padding"** to the json configuration of the picture.
 
-- **Frame thickness:** global thickness can be set in ModUI. To change for any specific picture, add the field **"thickness"** to the json configuration of the picture.
+- **Frame thickness:** global thickness can be set in UI Framework. To change for any specific picture, add the field **"thickness"** to the json configuration of the picture.
 
-- **Frame metallicness:** global metallicness can be set in ModUI. To change for any specific picture, add the field **"metallic"** to the json configuration of the picture.
+- **Frame metallicness:** global metallicness can be set in UI Framework. To change for any specific picture, add the field **"metallic"** to the json configuration of the picture.
 
-- **Default picture size:** This only affects the initial size of a newly spawned picture and can be changed via ModUI. You can resize a picture either by grabbing it or by adding the field **"width"** or **"height"** to the json configuration of the picture.
+- **Default picture size:** This only affects the initial size of a newly spawned picture and can be changed via UI Framework. You can resize a picture either by grabbing it or by adding the field **"width"** or **"height"** to the json configuration of the picture.
 
-- **Transparency:** transparency is disabled by default because it's not very optimized and makes a small lag spike when creating the picture. You can enable it globally via ModUI, but to enable it for any specific picture, add the field **"alpha": true** to the json configuration of the picture.
+- **Transparency:** transparency is disabled by default because it's not very optimized and makes a small lag spike when creating the picture. You can enable it globally via UI Framework, but to enable it for any specific picture, add the field **"alpha": true** to the json configuration of the picture.
 
 - **Action buttons:** you can disable the buttons that appear on the picture. You won't be able to delete/stash/hide it anymore, but it can be useful for filmmaking, for example!
 
@@ -85,7 +85,7 @@ Many aspects of the frames can be customized via ModUI or by editing the config.
 - **Enable mod:** if set to false, all of the mod's functionalities are disabled.
 
 ## Reloading all the pictures currently in the scene
-Any time the mod configuration in ModUI is saved, all the pictures are reloaded.
+Any time the mod configuration in UI Framework is saved, all the pictures are reloaded.
 
 ## For modders! There's an API now!
 

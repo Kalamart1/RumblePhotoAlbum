@@ -6,6 +6,7 @@ using Newtonsoft.Json.Linq;
 using RumbleModdingAPI.RMAPI;
 using UnityEngine;
 using Il2CppRUMBLE.Interactions.InteractionBase;
+using UIFramework;
 
 namespace RumblePhotoAlbum;
 
@@ -103,6 +104,12 @@ public partial class MainClass : MelonMod
         EnsureUserDataFolders();
         Actions.onMapInitialized += OnMapInitialized;
         Actions.onMyModsGathered += CheckMods;
+
+        Preferences.PrefInit();
+        UI.RegisterMelon((MelonBase)this,
+            Preferences.GeneralCategory,
+            Preferences.FrameCategory,
+            Preferences.PerformanceCategory).OnModSaved += OnUISaved;
     }
 
     /**
@@ -134,19 +141,6 @@ public partial class MainClass : MelonMod
 
         initializeInteractionObjects();
         MelonCoroutines.Start(LoadAlbum(sceneName));
-    }
-
-    /**
-    * <summary>
-    * Called when the scene has finished loading.
-    * </summary>
-    */
-    public override void OnSceneWasLoaded(int buildIndex, string sceneName)
-    {
-        if (sceneName == "Loader")
-        {
-            InitModUI();
-        }
     }
 
     /**

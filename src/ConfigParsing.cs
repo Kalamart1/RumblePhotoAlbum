@@ -20,10 +20,10 @@ namespace RumblePhotoAlbum;
 public partial class MainClass : MelonMod
 {
     // constants
-    private const string UserDataPath = "UserData/RumblePhotoAlbum";
-    private const string picturesFolder = "pictures";
-    private const string configFile = "config.json";
-    private const float imageOffset = 0.001f; // put the image 1mm in front of the frame
+    internal const string UserDataPath = "UserData/RumblePhotoAlbum";
+    internal const string picturesFolder = "pictures";
+    internal const string configFile = "config.json";
+    internal const float imageOffset = 0.001f; // put the image 1mm in front of the frame
 
     // variables
     private static JObject root = null;
